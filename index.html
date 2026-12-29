@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101113">
+  <meta name="description" content="Custom lighting studio for the URX Core75 keyboard.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/studio-96.png" type="image/png">
+  <title>URX Glow Studio 2.0.6</title>
+  <link rel="stylesheet" href="styles.css?build=37">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="rail">
+      <div class="brand"><img src="assets/studio-96.png" width="44" height="44" alt=""><span>URX<br><b>Glow Studio</b></span></div>
+      <div class="rail-label">WORKSPACE</div>
+      <button class="nav active" data-page="studio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></svg> Lighting studio</button>
+      <button class="nav" data-page="music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4m4-9v14m5-17v20m5-16v12m4-8v4"/></svg> Music sync</button>
+      <button class="nav" data-page="screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V6q0-2 2-2Zm8 13v3m-5 0h10"/></svg> Screen sync</button>
+      <button class="nav" data-page="keys"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20v13H2zM5 10h.4m4 0h.4m4 0h.4m4 0h.4M5 13h.4m4 0h.4m4 0h.4m4 0h.4M8 16h8"/></svg> Per-key colour</button>
+      <button class="nav" data-page="profiles"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h7l2 2h9v13H3zM3 10h18"/></svg> Profiles</button>
+      <div class="rail-tools">
+        <div id="global-controls" hidden>
+          <button id="global-toggle" type="button" role="switch" aria-checked="false" aria-describedby="global-status global-hint">
+            Global shortcuts<span aria-hidden="true"></span>
+          </button>
+          <div id="global-status" role="status">Connecting…</div>
+          <label id="background-typing" hidden title="Allow Studio to use Core75 USB key positions for reactive lighting in other apps, including password fields. No typing log is saved."><input type="checkbox" id="typing-enabled"> Background key lighting</label>
+          <p id="global-hint">Pause for text selection and Shift + number symbols in other apps.</p>
+        </div>
+        <details class="shortcut-help">
+          <summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 10h.5M10 10h.5M14 10h.5M18 10h.5M8 14h8"/></svg>Shortcut guide</summary>
+          <div><span>Start playlist</span><kbd>Shift 1–9</kbd></div>
+          <div><span>Next effect</span><kbd>Shift ↑</kbd></div>
+          <div><span>Previous effect</span><kbd>Shift ↓</kbd></div>
+          <div><span>Faster</span><kbd>Shift →</kbd></div>
+          <div><span>Slower</span><kbd>Shift ←</kbd></div>
+          <div><span>Next palette</span><kbd>Shift PgUp</kbd></div>
+          <div><span>Previous palette</span><kbd>Shift PgDn</kbd></div>
+        </details>
+      </div>
+      <div class="rail-bottom"><span class="dot"></span><span id="rail-status">Not connected</span><small>CORE75 · v2.0.6</small></div>
+    </aside>
+
+    <main>
+      <header class="topbar"><div><span class="eyebrow">URX CORE75</span><span class="crumb"> / <b id="page-title">Lighting studio</b></span></div><div class="top-actions"><span class="transport" id="transport-label">VIA HID · USB</span><button class="button connect" id="connect-usb">Connect USB <span>↗</span></button><button class="button subtle connect-wireless" id="connect-wireless">Connect 2.4G</button><button class="icon-button" id="disconnect" title="Disconnect" hidden>⏻</button></div></header>
+      <aside id="receiver-panel" hidden>
+        <div role="status"><strong id="receiver-title"></strong><span id="receiver-hint"></span></div>
+        <button class="button subtle" id="retry-receiver">Retry 2.4G</button>
+      </aside>
+      <div class="content">
+        <section class="page" id="page-studio">
+          <div class="hero">
+            <div><h1>Lighting <em>studio</em></h1><p>Find your effect and fine-tune the colours.</p></div>
+            <svg class="light-trails" viewBox="0 0 520 100" preserveAspectRatio="none" aria-hidden="true">
+              <defs><linearGradient id="filament"><stop stop-color="#ffad6b" stop-opacity="0"/><stop offset=".36" stop-color="#ff814e"/><stop offset=".58" stop-color="#ff2788"/><stop offset=".81" stop-color="#a960ff"/><stop offset="1" stop-color="#945dff" stop-opacity="0"/></linearGradient></defs>
+              <g stroke="url(#filament)" fill="none" stroke-width="1"></g>
+            </svg>
+            <button id="palette-jump" title="Browse palettes" aria-controls="palette-library">
+              <span id="palette-preview"></span><span><small>PALETTE</small><b id="palette-name"></b></span>
+              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </button>
+          </div>
+<div class="motion-zone"><div class="live-desk panel">
+  <div class="desk-head">
+    <div class="preview-title">
+      <div class="step-buttons">
+        <button data-step="-1" aria-label="Previous effect" title="Previous effect (Shift + ↓)"><svg viewBox="0 0 20 20"><path d="m12 5-5 5 5 5"/></svg></button>
+        <button data-step="1" aria-label="Next effect" title="Next effect (Shift + ↑)"><svg viewBox="0 0 20 20"><path d="m8 5 5 5-5 5"/></svg></button>
+      </div>
+      <div><span class="eyebrow">LIVE PREVIEW · 2.0.6</span><div class="effect-name"><h2 id="preview-name">Core75</h2>
+        <button id="quick-add" type="button" popovertarget="playlist-picker" title="Add to playlist" aria-label="Add to playlist"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        <div popover id="playlist-picker" aria-label="Add to playlist"><strong>Add to playlist</strong><div id="quick-slots"></div></div>
+      </div></div>
+    </div>
+    <div class="desk-tools"><div id="list-bar" hidden><button id="list-now" title="Show playlist"></button><button id="list-stop" title="Stop playlist" aria-label="Stop playlist">×</button></div><span id="preview-status">Preview mode</span><div class="preview-actions"><button id="list-heart" aria-label="Add current effect to a playlist" title="Add to playlist" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 21 3 12a6 6 0 0 1 9-8 6 6 0 0 1 9 8Z"/></svg></button><button id="enable-away" hidden title="Allow Core75 reactive lighting in other windows and in the tray">Enable background keys</button><button id="test-key" hidden title="Trigger a G key press">Test key</button><button id="show-keys">Effect canvas</button><button class="button" id="apply-look">Apply to keyboard</button></div></div>
+  </div>
+  <div class="keyboard-panel"><div class="keyboard-preview" id="keyboard-preview"></div></div>
+  <div class="stage" hidden>    <div class="screen"><canvas width="80" height="30" id="matrix" aria-label="Live effect preview"></canvas>
+      <button id="console-toggle">▴ Console</button><output id="console-log" hidden></output>
+    </div></div>
+  <div class="desk-controls"><div class="control-row brightness-row"><label for="brightness">Brightness <span id="brightness-value">100%</span></label><input id="brightness" type="range" min="0" max="255" value="255"></div>
+    <div class="control-row"><label for="quick-speed">Speed <span id="quick-percent"></span></label><input id="quick-speed" type="range" min="0" max="255" title="Speed (Shift + ← / →)"></div>
+    <label class="boost"><input type="checkbox" id="boost" checked> Bright midtones</label>
+    <button id="pick-clock" title="Show the time across your keys" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 5v5l3 2"/></svg>Clock</button>
+    <button id="pick-white" title="Select solid white">White</button>
+    <button id="pick-pink" title="Select solid pink">Pink</button>
+  </div>
+</div>
+<div class="mix-grid">
+  <section class="panel mixer">
+    <div class="mix-top"><div><span class="eyebrow">EFFECT CONTROLS</span><h2 id="mix-title"></h2></div>
+    <button id="mix-reset" title="Restore this effect’s defaults">Reset</button></div>
+    <div id="mix-colors"></div>
+    <div id="transition-control">
+      <label for="palette-sharpness">Palette sharpness <output id="sharp-value" for="palette-sharpness"></output></label>
+      <div id="palette-ramp" aria-hidden="true"></div>
+      <input type="range" min="0" max="100" id="palette-sharpness" aria-describedby="sharp-hint">
+      <div id="sharp-hint"><button data-blend="0">Smooth</button><button data-blend="74">Vivid</button><button data-blend="100">Exact</button></div>
+    </div>
+    <div id="mix-tabs"><button data-tab="motion">Motion</button><button data-tab="position">Position</button><button data-tab="dots">Dots</button></div>
+    <div id="mix-params"></div>
+    <small id="mix-note"></small>
+  </section>
+            <div class="panel effects-panel">
+<div class="panel-head">
+  <div class="library-switch">
+    <button id="effects-tab" aria-pressed="true" aria-controls="motion-library">Effects</button>
+    <button id="palettes-tab" aria-pressed="false" aria-controls="palette-library">Palettes</button>
+    <button id="playlists-tab" aria-pressed="false" aria-controls="playlist-library">Playlists</button>
+  </div>
+  <span id="effect-kind" class="firmware-pill">ON KEYBOARD</span>
+</div>
+<section id="playlist-library" hidden aria-label="Effect playlists">
+  <div class="list-intro"><span>Choose a slot</span><span>Shift + 1–9</span></div>
+  <div id="list-slots" aria-label="Playlist slots"></div>
+  <div class="list-title">
+    <input type="text" id="list-name" maxlength="40" aria-label="Playlist name">
+    <kbd id="list-key"></kbd>
+    <button class="button subtle" id="list-clear">Clear</button>
+  </div>
+  <div class="list-actions">
+    <button id="list-add" class="button subtle"></button>
+    <select id="list-interval" aria-label="Time per effect" title="Time per effect">
+      <option value="0">Manual</option><option value="5">5 seconds</option>
+      <option value="10">10 seconds</option><option value="15">15 seconds</option>
+      <option value="30">30 seconds</option><option value="60">1 minute</option>
+      <option value="120">2 minutes</option><option value="300">5 minutes</option>
+    </select>
+    <button id="list-play" class="button">Play</button>
+  </div>
+  <p id="list-empty">Add the current effect or choose another in Effects. Each list loops in order.</p>
+  <ol id="list-items"></ol>
+  <p class="list-tip">Shift + ↑ / ↓ skips through the playing list. Stop keeps the current effect.</p>
+</section>
+<section class="palette-panel" id="palette-library" hidden>
+  <div class="effect-toolbar"><input id="palette-search" type="search" placeholder="Search palettes…" aria-label="Search palettes"><span id="palette-count" aria-live="polite"></span></div>
+  <div id="palette-filters" class="effect-filters">
+    <button class="filter-chip selected" data-set="all" aria-pressed="true">All</button>
+    <button class="filter-chip" data-set="new" aria-pressed="false">New 20</button>
+    <button class="filter-chip" data-set="classic" aria-pressed="false">Originals</button>
+    <button class="filter-chip" data-set="mine" aria-pressed="false">My palettes</button>
+  </div>
+  <div class="palette-grid" id="palettes"></div>
+  <p id="palette-empty" hidden>No matching palettes. Try another search or create your own below.</p>
+  <p class="palette-note">Use a Studio effect to send these colours over USB. Native effects use the keyboard’s own colours.</p>
+<details id="palette-editor"><summary>Build a five-colour palette</summary>
+<input id="set-name" maxlength="32" placeholder="Palette name" aria-label="Palette name">
+<div id="set-fields"></div><div id="set-strip"></div>
+<div class="set-buttons"><button id="new-set">New</button><button id="store-set">Save palette</button><button id="remove-set">Delete</button></div>
+</details>
+</section>
+<section id="motion-library">
+              <div class="effect-toolbar"><input id="effect-search" type="search" placeholder="Search effects…" aria-label="Search effects"><span id="effect-count">6 effects</span></div>
+              <div class="effect-filters" id="effect-filters"></div>
+              <div class="effect-list" id="effects"></div>
+
+<div class="motion-foot"><span id="current-motion"></span><div><button id="open-colours">Palettes →</button><button data-jump=".live-desk">Preview ↑</button></div></div>
+</section>
+            </div>
+</div></div>
+<div class="workbench">
+
+<aside class="inspector panel">
+<span class="eyebrow">ADVANCED SETTINGS</span><div class="now"><div><h3 id="fx-name"></h3><small id="fx-info"></small></div></div>
+    <div class="tabs"><button id="fx-tab" aria-pressed="true">Effect</button><button id="map-tab" aria-pressed="false">Layout</button></div>
+    <div id="fx-options">
+<div class="base"><label for="base-hex">Custom base colour</label><input id="base-hex" maxlength="7" spellcheck="false"></div>
+<div class="quick"><input type="color" id="custom-palette-colour" aria-label="Custom colour"></div>
+                    <div class="control-row"><label for="speed">Motion speed <span id="speed-value">45%</span></label><input id="speed" type="range" min="0" max="255" value="112"><div class="range-ends"><span>Calm</span><span>Quick</span></div></div>      <div id="geometry"><div class="control-row"><label for="zoom">Scale<span id="zoom-value">1</span></label><input id="zoom" type="range" min="1" max="5" step="0.1" value="1"></div><div class="control-row"><label for="gap">Gap scale<span id="gap-value">0</span></label><input id="gap" type="range" min="0" max="90" step="5" value="0"></div></div>
+<details class="tuning"><summary>Fine-tune LED colours</summary>
+<p>Select a colour, then adjust the signal until it looks right on the keys. Only Studio and per-key output use these settings.</p>
+<select id="anchor" aria-label="Target colour"></select><input type="color" id="output-color" aria-label="LED output colour"><output id="led-hex"></output>
+<button id="sample">Test solid colour</button><button id="restore">Original</button><button id="tuned">Tuned</button></details>
+      <div class="preset-line">Effect presets <button id="preset-add" title="Save new">＋</button><button id="preset-save" title="Update">Save</button><button id="preset-delete" title="Delete">×</button><button id="fx-reset" title="Reset settings">↺</button></div>      <select id="preset-choice" aria-label="Load preset"></select>    </div>
+    <div id="map-options" hidden>
+      <h2>Core75 layout</h2><p>Position the keyboard inside the effect field. Applies to Studio patterns.</p>
+      <div class="control-row"><label for="offset">Horizontal offset<span id="offset-value">0</span></label><input id="offset" type="range" min="-50" max="50" step="1" value="0"></div><div class="control-row"><label for="vertical">Vertical offset<span id="vertical-value">0</span></label><input id="vertical" type="range" min="-50" max="50" step="1" value="0"></div>
+      <div class="control-row"><label for="rotation">Rotation °<span id="rotation-value">0</span></label><input id="rotation" type="range" min="-180" max="180" value="0"></div>
+      <label><input type="checkbox" id="mirror"> Mirror horizontally</label>
+      <button class="button full" id="layout-reset">Centre layout</button>
+    </div>
+  </aside></div>
+
+
+
+
+
+
+          <div class="notice" id="notice"><span>✦</span><span>Choose Connect USB for full custom Studio effects. Music Sync also works over 2.4G in a reduced-rate mode; other custom Studio patterns remain preview-only wirelessly. Fn + F toggles Max Brightness in 2.4G mode.</span></div>
+        </section>
+        <section class="page" id="page-music" hidden>
+          <div class="page-intro"><div class="eyebrow">AUDIO-RESPONSIVE LIGHTING</div><h1>Feel the <em>rhythm.</em></h1><p>Use your microphone to make the keyboard lighting respond to nearby music.</p></div>
+          <div class="panel music-panel"><div class="panel-head"><div><span class="eyebrow">LOCAL MICROPHONE</span><h2>Music sync</h2></div><span class="swatch-icon">♫</span></div><p>Choose how the keyboard responds to the beat, then set a steady background colour and brightness. Audio stays on this PC and is not recorded or saved.</p><div class="music-controls"><label>Rhythm<select id="music-rhythm"><option value="green-yellow-red">Green / Yellow / Red</option><option value="rainbow">Rainbow</option><option value="reverse-rainbow">Reverse Rainbow</option><option value="gradient" selected>Gradient</option><option value="spectrum-cycle">Spectrum Cycle</option></select></label><label>Amplitude <span id="music-amplitude-value">50%</span><input id="music-amplitude" type="range" min="0" max="100" value="50"></label><label>Background mode<select id="music-background-mode"><option value="off">Off</option><option value="white" selected>White</option><option value="red">Red</option><option value="orange">Orange</option><option value="yellow">Yellow</option><option value="green">Green</option><option value="blue">Blue</option><option value="purple">Purple</option></select></label><label>Background brightness <span id="music-background-brightness-value">100%</span><input id="music-background-brightness" type="range" min="0" max="100" value="100"></label></div><div class="music-row"><span><b>Microphone sync</b><small>Allow microphone access in your browser when prompted.</small></span><button class="button" id="music-sync">Enable mic sync</button></div><div class="notice"><span>i</span><span>USB gives the smoothest response. 2.4 GHz updates rhythm colours and brightness at a reduced rate.</span></div></div>
+        </section>
+        <section class="page" id="page-screen" hidden>
+          <div class="page-intro"><div class="eyebrow">DISPLAY-RESPONSIVE LIGHTING</div><h1>Bring the <em>screen to life.</em></h1><p>Match the keyboard glow to colours on your display, like ambient lighting.</p></div>
+          <div class="panel screen-panel">
+            <div class="panel-head"><div><span class="eyebrow">LOCAL SCREEN CAPTURE</span><h2>Screen sync</h2></div><span class="swatch-icon">▧</span></div>
+            <p>Samples your chosen display on this PC and maps its colours across the Core75 keys. Frames stay local and are not recorded or uploaded.</p>
+            <div class="screen-source-picker" id="screen-source-picker">
+              <label for="screen-source">Capture source</label>
+              <div class="screen-source-row"><select id="screen-source"></select><button class="button subtle" id="screen-refresh">Refresh</button></div>
+            </div>
+            <div class="music-controls screen-controls">
+              <label>Lighting mode<select id="screen-mode"><option value="map">Screen mapped · colours follow their screen position</option><option value="ambient">Ambient wash · one blended screen colour</option></select></label>
+              <label>Colour smoothing <span id="screen-smoothing-value">68%</span><input type="range" id="screen-smoothing" min="0" max="95" value="68"></label>
+            </div>
+            <div class="screen-actions"><button class="button" id="screen-start">Start screen sync</button><button class="button subtle" id="screen-stop" hidden>Stop screen sync</button><span class="screen-status" id="screen-status">Connect by USB, then choose a display to begin.</span></div>
+            <video id="screen-video" muted playsinline></video>
+            <canvas id="screen-canvas" width="45" height="14" hidden></canvas>
+            <div class="notice"><span>i</span><span>Screen sync requires USB for smooth per-key updates. On the web version, allow screen sharing when prompted and keep the page open. The Windows app continues syncing when minimized to the tray.</span></div>
+          </div>
+        </section>
+        <section class="page" id="page-keys" hidden>
+          <div class="page-intro"><div class="eyebrow">KEY-BY-KEY CONTROL</div><h1>Paint your <em>layout.</em></h1><p>Click a key to colour it. Drag the brightness slider to keep the glow comfortable.</p></div>
+          <div class="panel editor-panel"><div class="editor-head"><div><span class="eyebrow">82 LEDS · DIRECT COLOUR MODE</span><h2 id="selected-key-title">Select a key</h2></div><label class="colour-control"><span>Colour</span><input type="color" id="key-color" value="#c98b85"></label></div><div class="key-grid" id="key-grid"></div><div class="control-row key-brightness"><label for="key-brightness">Selected key brightness <span id="key-brightness-value">100%</span></label><input id="key-brightness" type="range" min="0" max="255" value="255"></div><div class="editor-actions"><button class="button subtle" id="all-keys">Set all keys to this colour</button><button class="button" id="save-keys">Save colours to keyboard <span>→</span></button></div></div>
+          <div class="notice"><span>i</span><span>Per-key colours use the firmware's DIRECT mode and persist in keyboard memory. They replace the running animation until you select another effect.</span></div>
+        </section>
+        <section class="page" id="page-profiles" hidden>
+          <div class="page-intro"><div class="eyebrow">YOUR SETUPS</div><h1>Looks, <em>saved.</em></h1><p>Store colour and motion combinations on this PC, then bring them back anytime.</p></div>
+          <div class="panel profile-panel"><div class="panel-head"><div><span class="eyebrow">LOCAL PROFILES</span><h2>My lighting looks</h2></div><button class="button" id="save-profile">＋ Save current look</button></div><div id="profile-list" class="profile-list"></div><div class="profile-tools"><button class="button subtle" id="export-profiles">Export profiles</button><button class="button subtle" id="import-profiles">Import profiles</button><input type="file" id="profile-file" accept="application/json" hidden></div></div>
+          <div class="notice"><span>i</span><span>Profiles are saved locally. Choose one to preview it, then press Apply to send it to the keyboard.</span></div>
+        </section>
+      </div>
+      <footer><span>URX GLOW STUDIO <i>·</i> BUILT FOR CORE75</span><span id="footer-message">A softer glow starts here.</span></footer>
+    </main>
+  </div>
+  <script src="patterns.js?build=37"></script>
+  <script src="prism.js?build=37"></script>
+  <script src="colour.js?build=37"></script>
+  <script src="response.js?build=37"></script>
+  <script src="wireless.js?build=37"></script>
+  <script src="clock.js?build=37"></script>
+  <script src="shortcuts.js?build=37"></script>
+  <script src="cadence.js?build=37"></script>
+  <script src="playlists.js?build=37"></script>
+  <script src="app.js?build=37"></script>
+</body>
+</html>

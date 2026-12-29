@@ -1,0 +1,4 @@
+node_modules/
+dist/*
+!dist/URX-Glow-Studio-2.0.6.html
+!dist/URX-Glow-Studio-2.0.6.exe
